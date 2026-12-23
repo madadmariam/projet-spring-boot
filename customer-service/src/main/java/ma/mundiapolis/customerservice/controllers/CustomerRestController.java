@@ -17,12 +17,12 @@ public class CustomerRestController {
     public List<Customer> getAllCustomers() {
         return  customerService.getAllCustomers();
     }
-    @GetMapping("/customers/id")
+    @GetMapping("/customers/{id}")
     public Customer findCustomerById(@PathVariable Long id) {
         return customerService.findCustomerById(id);
     }
     @PostMapping("/customers")
     public Customer save(@RequestBody Customer customer) {
-        return customerService.save(customer);
+        return customerService.saveCustomer(customer);
     }
 }

@@ -21,7 +21,7 @@ public class CustomerService {
         return customerRepository.findById(id)
                 .orElseThrow(()-> new RuntimeException("Customer not found!"));
     }
-    public Customer save(Customer customer) {
+    public Customer saveCustomer(Customer customer) {
         return customerRepository.save(customer);
     }
 }

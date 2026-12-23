@@ -1,10 +1,10 @@
-package ma.mundiapolis.ebankmsapplication;
+package ma.mundiapolis.ebanckservice;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class EbankMsApplicationTests {
+class EbanckServiceApplicationTests {
 
     @Test
     void contextLoads() {
