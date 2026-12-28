@@ -1,6 +1,7 @@
 package ma.mundiapolis.ebankbot.controllers;
 
 import ma.mundiapolis.ebankbot.agents.EbankAiAgent;
+import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -18,6 +19,6 @@ public class EbankChatbotController {
     public String chat(
             @RequestParam(name = "query", defaultValue = "Bonjour") String query,
             @RequestParam(name = "conversationId", defaultValue = "test") String conversationId) {
-        return ebankAiAgent.chat(query);
+        return ebankAiAgent.chat(new Prompt(query),conversationId);
     }
 }
