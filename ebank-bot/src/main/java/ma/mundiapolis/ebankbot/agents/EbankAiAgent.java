@@ -14,8 +14,10 @@ public class EbankAiAgent {
                 .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
                 .build();
     }
-    public String chat(String query){
+    public String chat(String query, String conversationId) {
         return chatClient.prompt()
+                .user(query)
+                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, conversationId))
                 .call()
                 .content();
     }
