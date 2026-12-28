@@ -2,6 +2,7 @@ package ma.mundiapolis.ebanckservice.services;
 
 import ma.mundiapolis.ebanckservice.entities.BankAccount;
 import ma.mundiapolis.ebanckservice.feign.CustomerRestClient;
+import ma.mundiapolis.ebanckservice.model.Customer;
 import ma.mundiapolis.ebanckservice.repository.BankAccountRepository;
 import org.springframework.stereotype.Service;
 
@@ -32,8 +33,14 @@ public class EbankService {
 
     }
     public BankAccount save(BankAccount bankAccount){
-        bankAccount.setId(UUID.randomUUID().toString());
-        bankAccount.setCreatedAt(new Date());
-        return accountRepository.save(bankAccount);
+        try {
+            Customer customer=customerRestClient.getCustomerById(bankAccount.getCustomerId());
+            bankAccount.setId(UUID.randomUUID().toString());
+            bankAccount.setCreatedAt(new Date());
+            return accountRepository.save(bankAccount);
+        }catch (Exception e){
+            throw new RuntimeException(e.getMessage());
+        }
+
     }
 }
