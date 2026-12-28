@@ -9,16 +9,22 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class EbankChatbotController {
-    private ChatClient chatClient;
+    private final ChatClient chatClient;
 
-    public EbankChatbotController(ChatClient.Builder chatClient, ChatMemory chatMemory) {
-        this.chatClient = chatClient
+    public EbankChatbotController(ChatClient.Builder builder, ChatMemory chatMemory) {
+        this.chatClient = builder
                 .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
                 .build();
     }
+
     @GetMapping("/chat")
     public String chat(
-            @RequestParam (name= "query",defaultValue = "Bonjour") String query){
-        return chatClient.prompt(query).call().content();
+            @RequestParam(name = "query", defaultValue = "Bonjour") String query,
+            @RequestParam(name = "conversationId", defaultValue = "test") String conversationId) {
+        return chatClient.prompt()
+                .user(query)
+                .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, conversationId))
+                .call()
+                .content();
     }
 }
