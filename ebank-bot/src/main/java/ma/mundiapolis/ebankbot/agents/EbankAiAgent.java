@@ -22,7 +22,7 @@ public class EbankAiAgent {
                 .build();
     }
 
-    public String chat(String query, String conversationId) {
+    public String chat(String query) {
         return chatClient.prompt()
                 .user(query)
                 .advisors(a -> a.param(ChatMemory.CONVERSATION_ID, conversationId))
