@@ -1,10 +1,14 @@
 <div class="p-3">
+  @if (loadingService.isLoading()){
+  <div class="spinner-border" role="status">
+    <span class="sr-only">Loading...</span>
+  </div>
+  }
   @if(accounts$|async; as state){
     @if(state.status==RequestStatus.ERROR){
       <div class="alert alert-danger">
         {{ state.errorMessage }}
       </div>
-
   }
   @else if(state.status==RequestStatus.SUCCESS){
   <table class="table">
