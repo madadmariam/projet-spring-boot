@@ -4,5 +4,16 @@
     <button (click)="askAgent()" type="button" class="btn btn-primary" style="display: inline">
       <i class= "bi bi-search"></i>
     </button>
+    @if (loadingService.isLoading()){
+    <div class="spinner-border" role="status">
+      <span class="sr-only">Loading...</span>
+    </div>
+    }
+    <div class="card-body">
+      @if (response$ | async ; as botResponse) {
+      <markdown [data]="botResponse"></markdown>
+      {{botResponse}}
+      }
+    </div>
   </div>
 </div>
